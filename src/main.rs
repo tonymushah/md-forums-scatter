@@ -9,7 +9,7 @@ async fn main() -> anyhow::Result<()> {
         headers
     }).build()?;
     for i in 1u32..200 {
-        let res = client.get(format!("https://forums.mangadex.org/members/{i}")).send().await?;
+        let res = client.get(format!("https://forums.mangadex.org/posts/{i}")).send().await?;
         match res.status() {
             StatusCode::OK => {
                 println!("{i} exists")
