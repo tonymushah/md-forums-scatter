@@ -9,6 +9,7 @@ async fn main() -> anyhow::Result<()> {
         headers
     }).build()?;
     for i in 1u32..200 {
+        let i = i + 12_000;
         let res = client.get(format!("https://forums.mangadex.org/posts/{i}")).send().await?;
         match res.status() {
             StatusCode::OK => {
